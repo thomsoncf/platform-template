@@ -1,0 +1,39 @@
+name = "workers-platform-template"
+main = "src/index.ts"
+compatibility_date = "2024-04-03"
+compatibility_flags = ["nodejs_compat"]
+
+# Routes for custom domain support - uncomment and configure for your domain
+# routes = [
+#   { pattern = "build.yourdomain.com", zone_name = "yourdomain.com", custom_domain = true },
+#   { pattern = "*.yourdomain.com/*", zone_name = "yourdomain.com" }
+# ]
+
+workers_dev = false
+preview_urls = false
+
+# Smart Placement
+placement = { mode = "smart" }
+
+# Observability
+[observability.logs]
+enabled = true
+
+[[ dispatch_namespaces ]]
+binding = "dispatcher"
+namespace = "workers-platform-template" # make sure this is the same as the DISPATCH_NAMESPACE_NAME var
+experimental_remote = true
+
+[[ d1_databases ]]
+binding = "DB"
+database_name = "workers-platform-template"
+database_id = "YOUR_DATABASE_ID"  # Get from: npx wrangler d1 create workers-platform-template
+preview_database_id = "YOUR_DATABASE_ID"
+remote = true
+
+[vars]
+DISPATCH_NAMESPACE_NAME = "workers-platform-template"
+ACCOUNT_ID = "YOUR_ACCOUNT_ID"  # Get from Cloudflare dashboard
+# Custom domain configuration - uncomment and configure for your deployment
+# BUILDER_DOMAIN = "build.yourdomain.com"  # Builder interface domain
+# APPS_DOMAIN = "yourdomain.com"            # Base domain for deployed apps (*.yourdomain.com)
